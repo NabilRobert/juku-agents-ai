@@ -43,16 +43,21 @@ It puts the 2026 agent topics to work where they fit:
 
 It claims memory, not continual learning.
 
-It is the seventh piece of a portfolio, and the first with real users. The
-subject is the agents and MCP tools under real use; the app is kept thin.
-It runs on the same stack as the others:
-- [MCP-backbone](https://github.com/NabilRobert/MCP-backbone): the
-  read-only database MCP server, for the dictionary;
+It is the seventh piece of a portfolio. So far its only user is me: I used
+it on my own machine from 5 to 11 November 2026. Outside users come later.
+The subject is the agents and MCP tools under real use; the app is kept
+thin. It runs on the same stack as the others:
+- Juku's own MCP tools (`packages/juku-mcp/`): the agents reach the
+  dictionary only through them, read-only;
 - [mcp-security-gateway](https://github.com/NabilRobert/mcp-security-gateway):
   in front of every MCP server;
+- [MCP-backbone](https://github.com/NabilRobert/MCP-backbone): not in the
+  agents' path; only its own read-only login on the dictionary is prepared
+  (`ops/db/roles.sql`);
 - [agent-eval-harness](https://github.com/NabilRobert/agent-eval-harness):
   measures quality offline;
-- agent-observability (Project 6): traces each request and run.
+- agent-observability (Project 6): tracing to it is built in, and is on
+  only when `JUKU_OTLP_ENDPOINT` is set in `ops/.env`.
 
 **Status: building.** Track D (the skeleton, CI and monitoring), track A
 (the data and the learning engine), track B (Juku's MCP server, identity

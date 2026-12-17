@@ -11,6 +11,10 @@ from sqlalchemy import text
 Replayed = dict[str, tuple[FixtureLearner, Learner]]
 QUIZ_LENGTH = 10
 OPTIONS = 4
+# The probe answer that reveals the right option is recorded before the graded answers (09:00), so the
+# events arrive in time order. With datetime.now() it sorted after them once that date had passed, and the
+# summaries no longer matched a recompute from the events (FF3).
+PROBE_ANSWER_AT = datetime(2026, 11, 8, 8, 0, tzinfo=UTC)
 
 
 async def levels_of(db: Databases, word_ids: list[str]) -> dict[str, int]:
@@ -52,7 +56,7 @@ async def test_due_mistakes_come_first(engine_databases: Databases, fixtures_and
 
 
 async def correct_option(db: Databases, learner: Learner, item: QuizItem) -> str:
-    graded = await grade_answer(db, learner.id, item.word_id, item.kind, "not an option", datetime.now(UTC))
+    graded = await grade_answer(db, learner.id, item.word_id, item.kind, "not an option", PROBE_ANSWER_AT)
     return graded.correct_option
 
 
