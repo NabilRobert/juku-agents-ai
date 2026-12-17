@@ -56,7 +56,8 @@ thin. It runs on the same stack as the others:
   (`ops/db/roles.sql`);
 - [agent-eval-harness](https://github.com/NabilRobert/agent-eval-harness):
   measures quality offline;
-- agent-observability (Project 6): traces each request and run.
+- agent-observability (Project 6): tracing to it is built in, and is on
+  only when `JUKU_OTLP_ENDPOINT` is set in `ops/.env`.
 
 **Status: building.** Track D (the skeleton, CI and monitoring), track A
 (the data and the learning engine), track B (Juku's MCP server, identity
