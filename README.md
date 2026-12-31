@@ -107,6 +107,13 @@ looked at without any of that, rendered with sample data:
 uv run juku render-previews --out build/previews
 ```
 
+For everyday use on one Mac (local-use mode, [deploy notes](docs/deploy.md)),
+one script starts and stops the stack and keeps its backups:
+
+```bash
+ops/local/juku.sh start    # stop, status, backup, nightly, weekly: see the script's header
+```
+
 ## Layout
 
 | Folder | What it does |
@@ -124,6 +131,10 @@ uv run juku render-previews --out build/previews
 | `ops/` | Deployment (`docs/deploy.md`): `compose.yaml`, the laptop rehearsal (`rehearse.sh`, `rehearsal/`), Arthur's local use (`local/juku.sh`), the managed database's roles and set-up script, the crontab, Grafana's dashboards and alerts, and the gateway's routes for Juku |
 | `docs/planning/` | Specs and plans: phase 1–2, slice plan, scale path, standard checks, spike write-ups |
 | `docs/adr/` | Architecture decisions (ADR-001 to ADR-027) and their index |
+| `docs/deploy.md` | How Juku is run: local-use mode on a Mac, and the server (not yet done) |
+| `scripts/` | `with-tool.sh`: runs a check if its tool is installed, else skips with a note (fails in CI) |
+| `typings/` | Type stubs for SudachiPy, so pyright can check the code that uses it |
+| `.github/workflows/` | CI: `make check` on every push and pull request |
 
 A request's path through the code, the glossary and "where to change
 things" are in [the guide](docs/guide.md).
@@ -137,6 +148,8 @@ things" are in [the guide](docs/guide.md).
   ADR-027, each with its options considered, plus the reuse map.
 - **[The guide](docs/guide.md):** how one request flows through the code,
   a glossary, and where to change things.
+- **[Running Juku](docs/deploy.md):** local-use mode, the server (not yet done), and the
+  laptop rehearsal.
 - **[JOURNEY](JOURNEY.md):** what broke, what was wrong, and what changed.
 
 ## Licence
